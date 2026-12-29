@@ -1,5 +1,7 @@
 # Numbling Rush
 
+**Play it: https://arthurpham.github.io/numbling-rush/**
+
 A 3D maths adventure for kids of about 5 to 11. Run with a growing crowd of creatures, pick the door with the right answer, build
 bridges to an exact total, beat bosses, and hatch and collect 54 creatures. It runs in a web browser on a computer or a tablet.
 
@@ -18,7 +20,7 @@ Arrow keys, mouse or touch to move and choose, Space to jump, Esc to pause, R to
 Needs Node only; there is nothing to install.
 
     ./build.sh                                  # tests the learning engine, builds the website in dist/
-    npx wrangler pages deploy dist              # puts it on Cloudflare Pages
+    ./deploy.sh                                 # builds, then publishes dist/ on GitHub Pages (the gh-pages branch)
     node test/play.js test/game.test.js shots   # drives the real game; needs playwright-core and Chromium, takes ~6 minutes
 
 | File | What it holds |

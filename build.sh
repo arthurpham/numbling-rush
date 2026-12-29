@@ -10,9 +10,10 @@ const js = ['engine', 'gfx', 'visuals', 'audio', 'run', 'ui', 'main'].map(f => `
 new Function(js);
 const font = [600, 700].map(w => `@font-face { font-family: Fredoka; font-weight: ${w}; src: url(data:font/woff2;base64,${fs.readFileSync(`assets/f${w}.woff2`).toString('base64')}) format('woff2'); }`).join('\n');
 const html = r('src/index.src.html').replace('/*FONTS*/', () => font).replace('/*CSS*/', () => r('src/style.css')).replace('/*JS*/', () => js);
-const icons = '<link rel="icon" href="icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="icon-180.png">\n<link rel="manifest" href="manifest.webmanifest">';
+// The page may load only its own files and may contact nobody.
+const icons = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; media-src 'self' data: blob:; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">\n` + '<link rel="icon" href="icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="icon-180.png">\n<link rel="manifest" href="manifest.webmanifest">';
 fs.rmSync('dist', { recursive: true, force: true }); fs.mkdirSync('dist');
-fs.writeFileSync('dist/index.html', html.replace('../three.min.js', 'three.min.js').replace('<!--ICONS-->', icons));
+fs.writeFileSync('dist/index.html', html.replace('../three.min.js', 'three.min.js').replace('<!--ICONS-->', () => icons));
 fs.cpSync('web', 'dist', { recursive: true }); fs.copyFileSync('assets/icon.svg', 'dist/icon.svg'); fs.copyFileSync('vendor/three.min.js', 'dist/three.min.js');
 if (process.env.VIBES === '--vibes') { const V = process.env.HOME + '/Games/vibes'; fs.mkdirSync(V + '/numbling-rush', { recursive: true }); fs.writeFileSync(V + '/numbling-rush/index.html', html.replace('<!--ICONS-->\n', '')); fs.copyFileSync('assets/icon.svg', V + '/numbling-rush/icon.svg'); if (!fs.existsSync(V + '/three.min.js')) fs.copyFileSync('vendor/three.min.js', V + '/three.min.js'); }
 console.log('built', (html.length / 1024 | 0) + ' KB');
