@@ -10,8 +10,9 @@ const js = ['engine', 'gfx', 'visuals', 'audio', 'run', 'ui', 'main'].map(f => `
 new Function(js);
 const font = [600, 700].map(w => `@font-face { font-family: Fredoka; font-weight: ${w}; src: url(data:font/woff2;base64,${fs.readFileSync(`assets/f${w}.woff2`).toString('base64')}) format('woff2'); }`).join('\n');
 const html = r('src/index.src.html').replace('/*FONTS*/', () => font).replace('/*CSS*/', () => r('src/style.css')).replace('/*JS*/', () => js);
+// http and https keep separate saves, so a website visitor always plays on https.
 // The page may load only its own files and may contact nobody.
-const icons = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; media-src 'self' data: blob:; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">\n` + '<link rel="icon" href="icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="icon-180.png">\n<link rel="manifest" href="manifest.webmanifest">';
+const icons = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; media-src 'self' data: blob:; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">\n` + '<script>if (location.protocol === "http:" && !/^(localhost|127\\.|192\\.168\\.|10\\.)/.test(location.hostname)) location.replace("https:" + location.href.slice(5));</script>\n<link rel="icon" href="icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="icon-180.png">\n<link rel="manifest" href="manifest.webmanifest">';
 fs.rmSync('dist', { recursive: true, force: true }); fs.mkdirSync('dist');
 fs.writeFileSync('dist/index.html', html.replace('../three.min.js', 'three.min.js').replace('<!--ICONS-->', () => icons));
 fs.cpSync('web', 'dist', { recursive: true }); fs.copyFileSync('assets/icon.svg', 'dist/icon.svg'); fs.copyFileSync('vendor/three.min.js', 'dist/three.min.js');

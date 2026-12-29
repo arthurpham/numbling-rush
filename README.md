@@ -1,6 +1,6 @@
 # Numbling Rush
 
-**Play it: https://arthurpham.github.io/numbling-rush/**
+**Play it: https://www.arthurpham.com/numbling-rush/**
 
 A 3D maths adventure for kids of about 5 to 11. Run with a growing crowd of creatures, pick the door with the right answer, build
 bridges to an exact total, beat bosses, and hatch and collect 54 creatures. It runs in a web browser on a computer or a tablet.
